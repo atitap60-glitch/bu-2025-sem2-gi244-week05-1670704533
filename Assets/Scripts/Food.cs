@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 public class Food : MonoBehaviour
@@ -6,6 +7,18 @@ public class Food : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-
+        Debug.Log("HIT :P" + other.gameObject.name);
+        /*
+        health = other.gameObject.GetComponent<HealthV1>();
+        if (health != null)
+        {
+            health.TakeDamage(attackPoint);
+        }
+        */
+        if (other.gameObject.TryGetComponent<HealthV1>(out HealthV1 health))
+        {
+            health.TakeDamage(attackPoint);
+        }
+        Destroy(other.gameObject);
     }
 }
